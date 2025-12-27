@@ -1,0 +1,556 @@
+{
+	"info": {
+		"_postman_id": "2e78f6b4-89cc-4622-98ef-1d2faca3f462",
+		"name": "Employee Management System API",
+		"description": "# Employee Management System API\n\nThis collection provides a complete API for managing employees with dynamic form capabilities.\n\n## Authentication Flow\n\nThis API uses JWT (JSON Web Token) authentication:\n\n1. **Register** a new user account\n2. **Login** to receive access and refresh tokens\n3. Use the **access_token** in the Authorization header for all protected endpoints\n4. When the access token expires, use **Refresh Token** to get a new one\n5. **Change Password** to update credentials\n6. **Profile** endpoints to view and update user information\n\n## API Structure\n\n- **Authentication**: User registration, login, token management, and profile operations\n- **Dynamic Forms**: Create and manage custom forms with configurable fields\n- **Employee Management**: CRUD operations for employee records based on dynamic forms\n\n## Variables\n\n- `base_url`: API base URL (default: http://localhost:8000)\n- `access_token`: JWT access token for authentication\n- `refresh_token`: JWT refresh token for obtaining new access tokens",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "23256520",
+		"_collection_link": "https://www.postman.com/warped-shuttle-717864/workspace/employee-management/collection/23256520-2e78f6b4-89cc-4622-98ef-1d2faca3f462?action=share&source=collection_link&creator=23256520"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"john_doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"SecurePass123!\",\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user account"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"john_doe\",\n  \"password\": \"SecurePass123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login to receive access and refresh tokens"
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/token/refresh",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"token",
+								"refresh"
+							]
+						},
+						"description": "Get a new access token using refresh token"
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"old_password\": \"SecurePass123!\",\n  \"new_password\": \"NewSecurePass123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/change-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"change-password"
+							]
+						},
+						"description": "Change user password"
+					},
+					"response": []
+				},
+				{
+					"name": "Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"profile"
+							]
+						},
+						"description": "Get current user profile"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"email\": \"john.doe@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"profile"
+							]
+						},
+						"description": "Update user profile information"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dynamic Forms",
+			"item": [
+				{
+					"name": "Create Form",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Employee Onboarding Form\",\n  \"description\": \"Standard form for new employee registration\",\n  \"fields\": [\n    {\n      \"label\": \"Full Name\",\n      \"field_type\": \"text\",\n      \"required\": true,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Date of Birth\",\n      \"field_type\": \"date\",\n      \"required\": true,\n      \"order\": 2\n    },\n    {\n      \"label\": \"Employee ID\",\n      \"field_type\": \"number\",\n      \"required\": true,\n      \"order\": 3\n    },\n    {\n      \"label\": \"Department\",\n      \"field_type\": \"text\",\n      \"required\": true,\n      \"order\": 4\n    },\n    {\n      \"label\": \"Emergency Contact\",\n      \"field_type\": \"text\",\n      \"required\": false,\n      \"order\": 5\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"forms"
+							]
+						},
+						"description": "Create a new dynamic form with custom fields"
+					},
+					"response": []
+				},
+				{
+					"name": "List Forms",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/forms",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"forms"
+							]
+						},
+						"description": "Get list of all forms"
+					},
+					"response": []
+				},
+				{
+					"name": "Form Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/forms/:form_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"forms",
+								":form_id"
+							],
+							"variable": [
+								{
+									"key": "form_id"
+								}
+							]
+						},
+						"description": "Get details of a specific form"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Form",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Employee Onboarding Form\",\n  \"description\": \"Updated form description\",\n  \"fields\": [\n    {\n      \"label\": \"Full Name\",\n      \"field_type\": \"text\",\n      \"required\": true,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Date of Birth\",\n      \"field_type\": \"date\",\n      \"required\": true,\n      \"order\": 2\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/forms/:form_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"forms",
+								":form_id"
+							],
+							"variable": [
+								{
+									"key": "form_id"
+								}
+							]
+						},
+						"description": "Update an existing form"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Form",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/forms/:form_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"forms",
+								":form_id"
+							],
+							"variable": [
+								{
+									"key": "form_id"
+								}
+							]
+						},
+						"description": "Delete a form"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Management",
+			"item": [
+				{
+					"name": "Create Employee",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"form_id\": 1,\n  \"data\": {\n    \"Full Name\": \"Jane Smith\",\n    \"Date of Birth\": \"1990-05-15\",\n    \"Employee ID\": \"EMP001\",\n    \"Department\": \"Engineering\",\n    \"Emergency Contact\": \"+1234567890\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employees",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employees"
+							]
+						},
+						"description": "Create a new employee record"
+					},
+					"response": []
+				},
+				{
+					"name": "List Employees",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/employees",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employees"
+							]
+						},
+						"description": "Get list of all employees"
+					},
+					"response": []
+				},
+				{
+					"name": "Employee Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/employees/:employee_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employees",
+								":employee_id"
+							],
+							"variable": [
+								{
+									"key": "employee_id"
+								}
+							]
+						},
+						"description": "Get details of a specific employee"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Employee",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"data\": {\n    \"Full Name\": \"Jane Smith\",\n    \"Date of Birth\": \"1990-05-15\",\n    \"Employee ID\": \"EMP001\",\n    \"Department\": \"Product Management\",\n    \"Emergency Contact\": \"+1234567890\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employees/:employee_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employees",
+								":employee_id"
+							],
+							"variable": [
+								{
+									"key": "employee_id"
+								}
+							]
+						},
+						"description": "Update an existing employee record"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Employee",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/employees/:employee_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employees",
+								":employee_id"
+							],
+							"variable": [
+								{
+									"key": "employee_id"
+								}
+							]
+						},
+						"description": "Delete an employee record"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Employees",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/employees/search?search=&field_label=&field_value=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employees",
+								"search"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "",
+									"description": "Text to search across all fields"
+								},
+								{
+									"key": "field_label",
+									"value": "",
+									"description": "Specific field to filter by"
+								},
+								{
+									"key": "field_value",
+									"value": "",
+									"description": "Value to match for the specified field"
+								}
+							]
+						},
+						"description": "Search and filter employees"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

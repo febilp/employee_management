@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Register</title>
+
+
+  <link rel="stylesheet" href="/static/frontend/css/style.css">
+</head>
+<body>
+
+<h2>Register</h2>
+
+<label for="username"></label><input id="username" placeholder="Username">
+<label for="email"></label><input id="email" placeholder="Email">
+
+<label for="first_name"></label><input id="first_name" placeholder="First Name">
+<label for="last_name"></label><input id="last_name" placeholder="Last Name">
+
+<label for="password"></label><input id="password" type="password" placeholder="Password">
+
+<button onclick="register()">Register</button>
+
+<p>
+  Already registered?
+  <a href="/static/frontend/login.html">Login</a>
+</p>
+
+
+<script src="/static/frontend/js/api.js"></script>
+<script src="/static/frontend/js/auth.js"></script>
+
+</body>
+</html>

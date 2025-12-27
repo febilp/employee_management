@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Management Dashboard</title>
+  <link rel="stylesheet" href="/static/frontend/css/style.css">
+</head>
+<body>
+
+<h1>Employee Management System</h1>
+<hr>
+
+<!-- ================= FORM DESIGN ================= -->
+
+<h2>1. Form Design</h2>
+
+<label for="formName"></label><input id="formName" placeholder="Form Name">
+<label for="formDescription"></label><input id="formDescription" placeholder="Form Description">
+
+<h3>Add Field</h3>
+<label for="fieldLabel"></label><input id="fieldLabel" placeholder="Field Label">
+
+<label for="fieldType"></label><select id="fieldType">
+  <option value="text">Text</option>
+  <option value="number">Number</option>
+  <option value="date">Date</option>
+  <option value="password">Password</option>
+</select>
+
+<label>
+  <input type="checkbox" id="fieldRequired"> Required
+</label>
+
+<button onclick="addField()">Add Field</button>
+
+<ul id="fields"></ul>
+
+<button onclick="submitForm()">Create Form</button>
+
+<hr>
+
+<!-- ================= EMPLOYEE CREATE / UPDATE ================= -->
+
+<h2>2. Employee Create / Update</h2>
+
+<label for="formSelect"></label><select id="formSelect"></select>
+<div id="employeeForm"></div>
+
+<button id="saveBtn" onclick="saveEmployee()">Save Employee</button>
+
+<hr>
+
+<!-- ================= EMPLOYEE LIST ================= -->
+
+<h2>3. Employee Listing</h2>
+
+<label for="searchField"></label><select id="searchField">
+  <option value="">-- Select Field --</option>
+</select>
+
+<label for="searchValue"></label><input id="searchValue" placeholder="Search Value">
+
+<button onclick="searchEmployee()">Search</button>
+<button onclick="loadEmployees()">Reset</button>
+
+<table border="1" cellpadding="8" cellspacing="0" id="employeeTable">
+  <thead></thead>
+  <tbody></tbody>
+</table>
+
+<hr>
+
+
+<a href="/static/frontend/profile.html">Profile</a> |
+<a href="/static/frontend/change-password.html">Change Password</a> |
+<a href="/static/frontend/login.html" onclick="localStorage.clear()">Logout</a>
+
+<script src="/static/frontend/js/api.js"></script>
+<script src="/static/frontend/js/form-builder.js"></script>
+<script src="/static/frontend/js/employees.js"></script>
+
+</body>
+</html>

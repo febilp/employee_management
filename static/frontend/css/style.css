@@ -1,0 +1,16 @@
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+
+input, select, button {
+  margin: 5px;
+  padding: 6px;
+}
+
+li {
+  padding: 5px;
+  border: 1px solid #ccc;
+  margin: 4px;
+  cursor: move;
+}
